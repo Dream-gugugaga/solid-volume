@@ -861,16 +861,16 @@ html.opening #app{position:relative !important; height:auto !important; opacity:
       <div class="op-copy">
         <p class="op-kicker">01 · 分割</p>
         <h2 class="op-h2">把曲边图形，<br><span class="op-grad">切成小矩形。</span></h2>
-        <p class="op-lead">把一只喷雾瓶的半径轮廓看成曲线 y = f(x)（0 ≤ x ≤ 3.2）：0 到 2.45 是半径 0.52 的瓶身，再经瓶肩收到半径 0.47 的瓶盖，它与 x 轴围成的面积约为 1.6249。把它切成 n 个小区间，每段取区间中点的高度作小矩形 —— 矩形越窄，空隙越小。</p>
+        <p class="op-lead">把一只喷雾瓶的半径轮廓看成曲线 y = f(x)（0 ≤ x ≤ 17，单位 cm）：0 到 13 是半径 2.22 的瓶身，再经瓶肩收到半径 2.02 的瓶盖，它与 x 轴围成的面积约为 36.9031。把它切成 n 个小区间，每段取区间中点的高度作小矩形 —— 矩形越窄，空隙越小。</p>
       </div>
       <div class="op-figure">
         <canvas id="opCutCanvas" aria-label="用 n 个中点小矩形逼近喷雾瓶轮廓曲线与 x 轴围成区域面积的动画"></canvas>
         <div class="op-cut-stats" aria-hidden="true">
           <span>n = <b id="opCutN">4</b></span>
-          <span>Δx = <b id="opCutDx">0.800</b></span>
-          <span>Sₙ ≈ <b id="opCutSn">1.6240</b></span>
-          <span class="op-true">∫ f dx ≈ <b>1.6249</b></span>
-          <span>误差 <b id="opCutErr">0.06%</b></span>
+          <span>Δx = <b id="opCutDx">4.250</b></span>
+          <span>Sₙ ≈ <b id="opCutSn">36.8905</b></span>
+          <span class="op-true">∫ f dx ≈ <b>36.9031</b></span>
+          <span>误差 <b id="opCutErr">0.03%</b></span>
         </div>
       </div>
       <p class="op-hint">继续下滑 · 开始旋转</p>
@@ -887,7 +887,7 @@ html.opening #app{position:relative !important; height:auto !important; opacity:
       <div class="op-angle">旋转角 θ = <b id="opTheta">0°</b></div>
       <div class="op-formula" id="opFormula" aria-hidden="true">
         <small>THE FORMULA</small>
-        <span><span class="op-sym">V</span> = <span class="op-sym">π</span><span class="op-intg"><span class="op-sym">∫</span><span class="op-lim"><b>3.2</b><i>0</i></span></span><span>[f(x)]² dx</span> ≈ <span class="op-res">2.5964</span></span>
+        <span><span class="op-sym">V</span> = <span class="op-sym">π</span><span class="op-intg"><span class="op-sym">∫</span><span class="op-lim"><b>17</b><i>0</i></span></span><span>[f(x)]² dx</span> ≈ <span class="op-res">252.0379</span></span>
       </div>
       <p class="op-spin-hint">继续下滑 · 进入演示</p>
     </section>
@@ -4774,16 +4774,16 @@ html.opening #app{position:relative !important; height:auto !important; opacity:
           prettyF: '0.235 − 0.018x + 0.04·e^(−cos²(2π(x−0.005))/0.085) − 0.014·e^(−cos²(2π(x−0.005))/0.5)',
           pal: ['#10b981', '#6ee24f', '#e3ec63'], ringColor: '#f5efb0',
           ringMask: function (x) { var c = Math.sin(TAU * (x - 0.005)); c *= c; return c * c * c * c; } },
-        // 喷雾瓶：照着一只 120 mL 小喷雾瓶的轮廓建模（单位约等于“瓶身半径的 1/0.52”）：
-        // 0 → 2.45 是笔直的圆柱瓶身（半径 0.52），2.45 附近用一条平滑的 S 形曲线收肩，
-        // 2.45 → 3.2 是略细的圆柱瓶盖（半径 0.47）。两端各用一个很窄的 exp 项把口沿磨圆，
+        // 喷雾瓶：照着一只 120 mL 小喷雾瓶的实物尺寸建模（单位 cm，高 17、瓶身半径 2.22）：
+        // 0 → 13 是笔直的圆柱瓶身（半径 2.22），13 附近用一条平滑的 S 形曲线收肩，
+        // 13 → 17 是略细的圆柱瓶盖（半径 2.02）。两端各用一个很窄的 exp 项把口沿磨圆，
         // 所以底部和顶部仍是平的端面，只是边缘带一点圆角。没有简单闭式，体积用数值积分求。
         { name: '喷雾瓶',
-          f: '0.52-0.05/(1+exp(-(x-2.45)/0.05))-0.018*exp(-((3.2-x)/0.05)^2)-0.018*exp(-(x/0.05)^2)',
-          a: '0', b: '3.2', n: 100,
-          prettyF: '0.52 − 0.05 / (1 + e^(−(x−2.45)/0.05)) − 0.018·e^(−((3.2−x)/0.05)²) − 0.018·e^(−(x/0.05)²)',
+          f: '2.22-0.20/(1+exp(-(x-13)/0.26))-0.08*exp(-((17-x)/0.26)^2)-0.08*exp(-(x/0.26)^2)',
+          a: '0', b: '17', n: 100,
+          prettyF: '2.22 − 0.20 / (1 + e^(−(x−13)/0.26)) − 0.08·e^(−((17−x)/0.26)²) − 0.08·e^(−(x/0.26)²)',
           pal: ['#ff9ec6', '#ff5f9e', '#ffa8cc'], ringColor: '#ffe6f1',
-          ringMask: function (x) { var d = (x - 2.45) / 0.045; return 0.35 * Math.exp(-d * d); } }
+          ringMask: function (x) { var d = (x - 13) / 0.24; return 0.35 * Math.exp(-d * d); } }
       ]
     },
     washer: {
@@ -6867,8 +6867,8 @@ html.opening #app{position:relative !important; height:auto !important; opacity:
      p 0.000          打开即见完整封面（标题 / 副标题 / 按钮 / ∫ 水印 / 向下滚动提示）
      p 0.004–0.085    ∫ 水印与提示随滚动淡出
      p 0.105–0.165    封面整体上移淡出
-     p 0.155–0.400    场景 ①：喷雾瓶半径轮廓 y = f(x)（0 ≤ x ≤ 3.2）与 x 轴围成的区域切成中点小矩形（n: 4 → 64）
-     p 0.395–0.800    场景 ②：同一个区域绕 x 轴旋转一周扫出喷雾瓶（Three.js，V = π∫f²dx ≈ 2.5964）
+     p 0.155–0.400    场景 ①：喷雾瓶半径轮廓 y = f(x)（0 ≤ x ≤ 17，单位 cm）与 x 轴围成的区域切成中点小矩形（n: 4 → 64）
+     p 0.395–0.800    场景 ②：同一个区域绕 x 轴旋转一周扫出喷雾瓶（Three.js，V = π∫f²dx ≈ 252.0379）
      p 0.800–0.945    整体缩小淡出 → 露出原演示界面
      p ≥ 0.945        移除序幕，页面回到原演示界面的正常状态
    ============================================================ */
@@ -6885,7 +6885,7 @@ html.opening #app{position:relative !important; height:auto !important; opacity:
   var FINAL_P = 0.945;           // 结束并切入演示界面
   var SPIN_NH = 192;             // 旋转面 x 方向采样（瓶肩的平滑过渡段需要更密）
   var SPIN_NV = 160;             // 旋转面角度方向采样
-  var SPIN_RMAX = 0.52;          // 旋转体最大半径：瓶身半径 f(x) = 0.52
+  var SPIN_RMAX = 2.22;          // 旋转体最大半径：瓶身半径 f(x) = 2.22 cm
 
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
   function lerp(a, b, t) { return a + (b - a) * t; }
@@ -6895,18 +6895,18 @@ html.opening #app{position:relative !important; height:auto !important; opacity:
     return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   }
   function seg(p, a, b) { return clamp((p - a) / (b - a), 0, 1); }
-  /* 场景 ① 与场景 ② 共用：喷雾瓶的半径轮廓（上半剖面）
-     x = 0 → 2.45：半径 0.52 的瓶身；
-     x = 2.45 附近：平滑的 S 形瓶肩；
-     x = 2.45 → 3.2：半径 0.47 的瓶盖。
+  /* 场景 ① 与场景 ② 共用：喷雾瓶的半径轮廓（上半剖面，单位 cm）
+     总高 17 cm；x = 0 → 13：半径 2.22 的瓶身；
+     x = 13 附近：平滑的 S 形瓶肩；
+     x = 13 → 17：半径 2.02 的瓶盖。
      两端各用一个很窄的 exp 项把口沿磨圆；下边界是 x 轴（g = 0）。 */
   function cutF(x) {
-    return 0.52 - 0.05 / (1 + Math.exp(-(x - 2.45) / 0.05))
-      - 0.018 * Math.exp(-Math.pow((3.2 - x) / 0.05, 2))
-      - 0.018 * Math.exp(-Math.pow(x / 0.05, 2));
+    return 2.22 - 0.20 / (1 + Math.exp(-(x - 13) / 0.26))
+      - 0.08 * Math.exp(-Math.pow((17 - x) / 0.26, 2))
+      - 0.08 * Math.exp(-Math.pow(x / 0.26, 2));
   }
   function cutG(x) { return 0; }
-  var CUT_A = 0, CUT_B = 3.2, CUT_AREA = 1.6249047907692455;
+  var CUT_A = 0, CUT_B = 17, CUT_AREA = 36.903132949073125;
   function reducedMotion() {
     try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
     catch (e) { return false; }
@@ -7021,9 +7021,9 @@ html.opening #app{position:relative !important; height:auto !important; opacity:
     sum *= dx;
     updateCutStats(n, dx, sum);
 
-    /* world window → screen。瓶身轮廓横长竖扁（3.2 × 0.52），所以宽屏下把图放在
+    /* world window → screen。瓶身轮廓横长竖扁（17 × 2.22），所以宽屏下把图放在
        标题文案下方、横贯整个画面；窄屏下画布本身就在文案下方，同样铺开。 */
-    var VX0 = -0.30, VX1 = 3.56, VY0 = -0.10, VY1 = 0.72;
+    var VX0 = -1.60, VX1 = 18.90, VY0 = -0.42, VY1 = 3.00;
     var WW = VX1 - VX0, WH = VY1 - VY0;
     var small = w < 640;
     var padX = w >= 900 ? 56 : 14;
@@ -7049,15 +7049,15 @@ html.opening #app{position:relative !important; height:auto !important; opacity:
     ctx.save();
     ctx.strokeStyle = 'rgba(130,160,255,.055)';
     ctx.lineWidth = 1;
-    for (var gx = CUT_A; gx <= CUT_B + 0.0001; gx += 0.4) {
-      ctx.beginPath(); ctx.moveTo(X(gx), Y(0)); ctx.lineTo(X(gx), Y(0.6)); ctx.stroke();
+    for (var gx = CUT_A; gx <= CUT_B + 0.0001; gx += (CUT_B - CUT_A) / 8) {
+      ctx.beginPath(); ctx.moveTo(X(gx), Y(0)); ctx.lineTo(X(gx), Y(2.0)); ctx.stroke();
     }
-    for (var gy = 0.1; gy <= 0.5001; gy += 0.1) {
+    for (var gy = 0.4; gy <= 2.0001; gy += 0.4) {
       ctx.beginPath(); ctx.moveTo(X(CUT_A), Y(gy)); ctx.lineTo(X(CUT_B), Y(gy)); ctx.stroke();
     }
 
     /* base region bounded by the profile curve and the x-axis */
-    var baseG = ctx.createLinearGradient(0, Y(0.54), 0, Y(0));
+    var baseG = ctx.createLinearGradient(0, Y(2.30), 0, Y(0));
     baseG.addColorStop(0, 'rgba(54,224,255,.11)');
     baseG.addColorStop(1, 'rgba(131,114,255,.03)');
     ctx.beginPath();
@@ -7072,7 +7072,7 @@ html.opening #app{position:relative !important; height:auto !important; opacity:
     ctx.fill();
 
     /* n midpoint rectangles inside the region (sample point at the middle of each strip) */
-    var rectG = ctx.createLinearGradient(0, Y(0.54), 0, Y(0));
+    var rectG = ctx.createLinearGradient(0, Y(2.30), 0, Y(0));
     rectG.addColorStop(0, 'rgba(80,225,255,.46)');
     rectG.addColorStop(0.55, 'rgba(105,140,255,.30)');
     rectG.addColorStop(1, 'rgba(120,100,255,.10)');
@@ -7162,10 +7162,10 @@ html.opening #app{position:relative !important; height:auto !important; opacity:
     ctx.closePath(); ctx.fill();
     ctx.strokeStyle = 'rgba(255,210,122,.45)';
     ctx.lineWidth = 1;
-    [CUT_A, 0.8, 1.6, 2.4, CUT_B].forEach(function (tv) {
+    [CUT_A, CUT_A + (CUT_B - CUT_A) * 0.25, CUT_A + (CUT_B - CUT_A) * 0.5, CUT_A + (CUT_B - CUT_A) * 0.75, CUT_B].forEach(function (tv) {
       ctx.beginPath(); ctx.moveTo(X(tv), axisY - 4); ctx.lineTo(X(tv), axisY + 4); ctx.stroke();
     });
-    [0.1, 0.2, 0.3, 0.4, 0.5].forEach(function (tv) {
+    [0.5, 1, 1.5, 2].forEach(function (tv) {
       ctx.beginPath(); ctx.moveTo(axisX - 4, Y(tv)); ctx.lineTo(axisX + 4, Y(tv)); ctx.stroke();
     });
     ctx.fillStyle = 'rgba(255,227,176,.9)';
@@ -7182,13 +7182,14 @@ html.opening #app{position:relative !important; height:auto !important; opacity:
     ctx.fillStyle = 'rgba(160,230,255,.92)';
     ctx.shadowColor = 'rgba(54,224,255,.45)'; ctx.shadowBlur = 8;
     /* 轮廓曲线的标签放在平直瓶身上方 */
-    ctx.fillText('y = f(x)', X(1.05), Y(cutF(1.05)) - (small ? 13 : 15));
+    var axLabel = CUT_A + (CUT_B - CUT_A) * 0.30;
+    ctx.fillText('y = f(x)', X(axLabel), Y(cutF(axLabel)) - (small ? 13 : 15));
     ctx.restore();
 
     /* callout above the highlighted strip (drawn last so it sits above the axes) */
     var f1 = (small ? '600 12px ' : '600 14px ') + '"Cambria Math",Georgia,"Microsoft YaHei",serif';
     var f2 = (small ? '11px ' : '12px ') + '"Cambria Math",Georgia,"Microsoft YaHei",serif';
-    var t1 = 'ΔA ≈ f(ξ)·Δx', t2 = 'Δx = ' + dx.toFixed(3) + ' = 3.2/' + n;
+    var t1 = 'ΔA ≈ f(ξ)·Δx', t2 = 'Δx = ' + dx.toFixed(3) + ' = ' + (CUT_B - CUT_A) + '/' + n;
     ctx.save();
     ctx.font = f1; var tw1 = ctx.measureText(t1).width;
     ctx.font = f2; var tw2 = ctx.measureText(t2).width;
@@ -7233,8 +7234,8 @@ html.opening #app{position:relative !important; height:auto !important; opacity:
      f(x) and the x-axis) around the x-axis into the bottle (Three.js)
      ------------------------------------------------------------ */
   var SPIN_S = 1.0;                 // 世界坐标与数学坐标同尺度
-  var SPIN_OX = 1.6;                // 沿 x 平移，让「瓶体 + 轴箭头 + 标签」在画面里大致居中
-  var SPIN_ARC_X = 2.0;             // 轨迹圆所取的外边界点：f(2.0) ≈ 0.520
+  var SPIN_OX = 8.5;                // 沿 x 平移，让「瓶体 + 轴箭头 + 标签」在画面里大致居中
+  var SPIN_ARC_X = 10.625;          // 轨迹圆所取的外边界点：f(10.625) ≈ 2.22
   var SPIN_ARC_R = cutF(SPIN_ARC_X);
 
   function makeLabel(text, color, height) {
@@ -7393,8 +7394,12 @@ html.opening #app{position:relative !important; height:auto !important; opacity:
     topSafe = Math.min(topSafe, h * 0.56);
     bottomSafe = Math.min(bottomSafe, h * 0.36);
     var zone = Math.max(120, h - topSafe - bottomSafe);
-    /* 旋转体的最大半径 R = 0.52（上下各 0.52 个世界单位），水平方向含轴箭头与 x、a、b 标签共约 ±2.5 */
-    var pxPerWorld = Math.min(zone / (2 * SPIN_RMAX + 0.5), (w / 2 - 10) / 2.5);
+    /* 旋转体的最大半径 R = 2.22（cm），水平方向含轴线、箭头与 x、a、b 标签，
+       两端留白按瓶高 17 cm 与旧版 3.2 的比例换算 */
+    var xs = (CUT_B - CUT_A) / 3.2;
+    /* 末帧镜头会绕到斜侧方，轴箭头一端因透视更靠外，所以右侧多留一些余量 */
+    var halfW = Math.max(SPIN_OX - CUT_A + 0.45 * xs, CUT_B + 0.62 * xs - SPIN_OX + 1.5);
+    var pxPerWorld = Math.min(zone / (2 * SPIN_RMAX + 0.5), (w / 2 - 10) / halfW);
     pxPerWorld = Math.max(pxPerWorld, 8);
     return {
       pxPerWorld: pxPerWorld,
@@ -7413,6 +7418,7 @@ html.opening #app{position:relative !important; height:auto !important; opacity:
     spin.camera.updateProjectionMatrix();
 
     var S = SPIN_S;
+    var xs = (CUT_B - CUT_A) / 3.2;
     var fit = spinFit(w, h);
     var pxPerWorld = fit.pxPerWorld;
     spin.pxPerWorld = pxPerWorld;
@@ -7436,11 +7442,11 @@ html.opening #app{position:relative !important; height:auto !important; opacity:
     }
     if (spin.labA) {
       var hA = setLabel(spin.labA, axisPx);
-      spin.labA.position.set((CUT_A - 0.22 - SPIN_OX) * S, -(hA / 2 + 12 / pxPerWorld), 0);
+      spin.labA.position.set((CUT_A - 0.22 * xs - SPIN_OX) * S, -(hA / 2 + 12 / pxPerWorld), 0);
     }
     if (spin.labB) {
       var hB = setLabel(spin.labB, axisPx);
-      spin.labB.position.set((CUT_B + 0.24 - SPIN_OX) * S, -(hB / 2 + 12 / pxPerWorld), 0);
+      spin.labB.position.set((CUT_B + 0.24 * xs - SPIN_OX) * S, -(hB / 2 + 12 / pxPerWorld), 0);
     }
     if (spin.labX) {
       var hX = setLabel(spin.labX, axisPx);
@@ -7463,13 +7469,14 @@ html.opening #app{position:relative !important; height:auto !important; opacity:
 
       var S = SPIN_S;
       function X(x) { return (x - SPIN_OX) * S; }
+      var xs = (CUT_B - CUT_A) / 3.2;
       /* 轴线 / 刻度 / 箭头 / 轮廓管都按「像素尺寸」换算成世界长度，
          这样在手机等 pxPerWorld 较小的视口里也不会细到发虚或消失 */
       var pw0 = spinFit(el.opGl.clientWidth || 1200, el.opGl.clientHeight || 700).pxPerWorld;
       var thin = 1 / pw0;
 
-      /* rotation axis along x (spans CUT_A − 0.45 to CUT_B + 0.62, arrow tip beyond) */
-      var axisTail = CUT_A - 0.45, axisHead = CUT_B + 0.62, arrowX = axisHead + 5.5 * thin / S;
+      /* rotation axis along x (spans CUT_A − 0.45·xs to CUT_B + 0.62·xs, arrow tip beyond) */
+      var axisTail = CUT_A - 0.45 * xs, axisHead = CUT_B + 0.62 * xs, arrowX = axisHead + 5.5 * thin / S;
       var axisMat = new THREE.MeshBasicMaterial({ color: 0xffd27a, transparent: true, opacity: 0.88 });
       var shaft = new THREE.Mesh(new THREE.CylinderGeometry(1.6 * thin, 1.6 * thin, (axisHead - axisTail) * S, 10), axisMat);
       shaft.rotation.z = Math.PI / 2;
@@ -7482,7 +7489,7 @@ html.opening #app{position:relative !important; height:auto !important; opacity:
       arrow.renderOrder = 7;
       world.add(arrow);
       var tickMat = new THREE.MeshBasicMaterial({ color: 0xffd27a, transparent: true, opacity: 0.5 });
-      [CUT_A, 0.8, 1.6, 2.4, CUT_B].forEach(function (tx) {
+      [CUT_A, CUT_A + (CUT_B - CUT_A) * 0.25, CUT_A + (CUT_B - CUT_A) * 0.5, CUT_A + (CUT_B - CUT_A) * 0.75, CUT_B].forEach(function (tx) {
         var tick = new THREE.Mesh(new THREE.CylinderGeometry(0.9 * thin, 0.9 * thin, 14 * thin, 8), tickMat);
         tick.position.set(X(tx), 0, 0);
         tick.renderOrder = 7;
@@ -7496,7 +7503,7 @@ html.opening #app{position:relative !important; height:auto !important; opacity:
       world.add(labA, labB, labX);
 
       /* polar floor under the solid (radius a little wider than the bottle) */
-      var grid = new THREE.PolarGridHelper(2.05, 12, 4, 72, 0x4a63c8, 0x27356b);
+      var grid = new THREE.PolarGridHelper(SPIN_RMAX + 1.2, 12, 4, 72, 0x4a63c8, 0x27356b);
       grid.position.y = -(SPIN_RMAX + 0.5) * S;
       grid.traverse(function (o) {
         if (o.material) {
