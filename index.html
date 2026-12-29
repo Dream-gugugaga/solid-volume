@@ -4773,7 +4773,17 @@ html.opening #app{position:relative !important; height:auto !important; opacity:
           a: '0', b: '3', n: 100,
           prettyF: '0.235 − 0.018x + 0.04·e^(−cos²(2π(x−0.005))/0.085) − 0.014·e^(−cos²(2π(x−0.005))/0.5)',
           pal: ['#10b981', '#6ee24f', '#e3ec63'], ringColor: '#f5efb0',
-          ringMask: function (x) { var c = Math.sin(TAU * (x - 0.005)); c *= c; return c * c * c * c; } }
+          ringMask: function (x) { var c = Math.sin(TAU * (x - 0.005)); c *= c; return c * c * c * c; } },
+        // 喷雾瓶：照着一只 120 mL 小喷雾瓶的轮廓建模（单位约等于“瓶身半径的 1/0.52”）：
+        // 0 → 2.45 是笔直的圆柱瓶身（半径 0.52），2.45 附近用一条平滑的 S 形曲线收肩，
+        // 2.45 → 3.2 是略细的圆柱瓶盖（半径 0.47）。两端各用一个很窄的 exp 项把口沿磨圆，
+        // 所以底部和顶部仍是平的端面，只是边缘带一点圆角。没有简单闭式，体积用数值积分求。
+        { name: '喷雾瓶',
+          f: '0.52-0.05/(1+exp(-(x-2.45)/0.05))-0.018*exp(-((3.2-x)/0.05)^2)-0.018*exp(-(x/0.05)^2)',
+          a: '0', b: '3.2', n: 100,
+          prettyF: '0.52 − 0.05 / (1 + e^(−(x−2.45)/0.05)) − 0.018·e^(−((3.2−x)/0.05)²) − 0.018·e^(−(x/0.05)²)',
+          pal: ['#ff9ec6', '#ff5f9e', '#ffa8cc'], ringColor: '#ffe6f1',
+          ringMask: function (x) { var d = (x - 2.45) / 0.045; return 0.35 * Math.exp(-d * d); } }
       ]
     },
     washer: {
